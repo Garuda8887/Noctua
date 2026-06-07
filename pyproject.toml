@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "noctua"
+version = "0.1.0"
+description = "Intelligent Network Mapper - Nmap tells you what is open. Noctua tells you what it means."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Noctua Project" }
+]
+dependencies = [
+    "pydantic>=2.0",
+    "networkx>=3.0",
+    "httpx>=0.27",
+    "rich>=13.0",
+    "click>=8.0",
+    "lxml>=4.9",
+    "aiosqlite>=0.19",
+    "pyyaml>=6.0",
+    "jinja2>=3.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0"
+]
+api = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0"
+]
+
+[project.scripts]
+noctua = "noctua.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["noctua"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
